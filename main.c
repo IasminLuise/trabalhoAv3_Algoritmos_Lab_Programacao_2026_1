@@ -443,7 +443,7 @@ void imprimir(int entidade){
     }
 }
 
-/*------------------------RELATORIOS—------------------------/*
+/*------------------------RELATORIOS—------------------------*/
 
 void relatorioGeral(){
 
@@ -458,6 +458,13 @@ void relatorioGeral(){
 
     printf("\n\n========== MATRICULAS ==========\n\n");
     imprimir(4);
+    
+    printf("\n========================================\n");
+    printf("TOTAL DE ALUNOS: %d\n", ida);
+    printf("TOTAL DE CURSOS: %d\n", idc);
+    printf("TOTAL DE TURMAS: %d\n", idt);
+    printf("TOTAL DE MATRICULAS: %d\n", idm);
+    printf("========================================\n");
 
 }
 
@@ -483,19 +490,24 @@ void main()
                 switch(sop){
                     case 1:
                         do{
+                            if(ida >= max){
+                                            printf("Limite máximo de alunos atingido!\n");
+                                            sleep(3);
+                                            break;
+                                        }
                             do{
                                	do{
-    system("clear");
-    printf("Exemplo: 000.000.000-00\nCPF: ");
-    scanf(" %s",a.pk_cpf);
-    a.pk_cpf[strcspn(a.pk_cpf,"\n")] ='\0';
-
-    if(validarCPF(a.pk_cpf)==false){
-        printf("CPF inválido!\n");
-        sleep(3);
-    }
-
-}while(validarCPF(a.pk_cpf)==false);
+                                        system("clear");
+                                        printf("Exemplo: 000.000.000-00\nCPF: ");
+                                        scanf(" %s",a.pk_cpf);
+                                        a.pk_cpf[strcspn(a.pk_cpf,"\n")] ='\0';
+                                    
+                                        if(validarCPF(a.pk_cpf)==false){
+                                            printf("CPF inválido!\n");
+                                            sleep(3);
+                                        }
+                                    
+                                    }while(validarCPF(a.pk_cpf)==false);
 
                                 if (ida>0) enc=buscar_aluno_pk_cpf(a.pk_cpf);
                                 if (enc==true) {
@@ -508,22 +520,22 @@ void main()
                             fgets(a.nome,sizeof(a.nome),stdin);
                             a.nome[strcspn(a.nome,"\n")] ='\0';
                            do{
-    	printf("Admissão (DD/MM/AAAA): ");
-    			scanf("%s",a.admissao);
-if(validarData(a.admissao)==false){
-printf("Data inválida!\n");
-sleep(3);
-    }
-     }while(validarData(a.admissao)==false);
-                            a.admissao[strcspn(a.admissao,"\n")] ='\0';
-                           do{
-    printf("Data de Nascimento (DD/MM/AAAA): ");
-    scanf("%s",a.dtNasc);
-    if(validarData(a.dtNasc)==false){
-        printf("Data inválida!\n");
-        sleep(3);
-    }
-}while(validarData(a.dtNasc)==false);
+                                printf("Admissão (DD/MM/AAAA): ");
+                                    			scanf("%s",a.admissao);
+                                if(validarData(a.admissao)==false){
+                                printf("Data inválida!\n");
+                                sleep(3);
+                                    }
+                                     }while(validarData(a.admissao)==false);
+                                                            a.admissao[strcspn(a.admissao,"\n")] ='\0';
+                                                           do{
+                                    printf("Data de Nascimento (DD/MM/AAAA): ");
+                                    scanf("%s",a.dtNasc);
+                                    if(validarData(a.dtNasc)==false){
+                                        printf("Data inválida!\n");
+                                        sleep(3);
+                                    }
+                                }while(validarData(a.dtNasc)==false);
                             a.dtNasc[strcspn(a.dtNasc,"\n")] ='\0';
                             printf("Escolaridade: ");
                             getchar();
@@ -537,7 +549,11 @@ sleep(3);
                         break;
                     case 2:
                         do{
-                            enc=false;
+                           if(idc >= max){
+                            printf("Limite máximo de cursos atingido!\n");
+                            sleep(3);
+                            break;
+                        }
                             do{
                                 system("clear");
                                 printf("codCurso: ");
@@ -565,7 +581,11 @@ sleep(3);
                         break;
                     case 3:
                         do{
-                            enc=false;
+                           if(idt >= max){
+                                        printf("Limite máximo de turmas atingido!\n");
+                                        sleep(3);
+                                        break;
+                                    }
                             do{
                                 system("clear");
                                 printf("Código da Turma: ");
@@ -594,7 +614,11 @@ sleep(3);
                     case 4:
                         if ((ida>0)&&(idc>0)&&(idt>0)){
                             do{
-                                enc=false;
+                                if(idm >= max){
+                                    printf("Limite máximo de matrículas atingido!\n");
+                                    sleep(3);
+                                    break;
+                                }
                                 do{
                                     system("clear");
                                     printf("Registro do Aluno: ");
@@ -1188,35 +1212,34 @@ printf("\nNome do Curso: %s \n",nomeCurso);
                 break;
 
             /* ---------- IMPRIMIR ---------- */
-            case 6:
-                subMenu();
              case 6:
-    printf("***********************************\n");
-    printf("*           IMPRIMIR             *\n");
-    printf("***********************************\n");
-    printf(" 1 - ALUNO \n");
-    printf(" 2 - CURSO \n");
-    printf(" 3 - TURMA \n");
-    printf(" 4 - MATRICULA \n");
-    printf(" 5 - RELATORIO GERAL \n");
-    printf("***********************************\n\n");
-
-    printf("Escolha a opção desejada: ");
-    scanf("%d",&sop);
-
-    if ((sop>0)&&(sop<5)){
-        imprimir(sop);
-        sleep(5);
-    }
-    else if(sop==5){
-        relatorioGeral();
-        sleep(8);
-    }
-
-    break;
-
-        }
-    }while(op!=7);
-    system("clear");
-    printf("Sistema finalizado com sucesso!");
-}
+                        printf("***********************************\n");
+                        printf("*           IMPRIMIR             *\n");
+                        printf("***********************************\n");
+                        printf(" 1 - ALUNO \n");
+                        printf(" 2 - CURSO \n");
+                        printf(" 3 - TURMA \n");
+                        printf(" 4 - MATRICULA \n");
+                        printf(" 5 - RELATORIO GERAL \n");
+                        printf("***********************************\n\n");
+                    
+                        printf("Escolha a opção desejada: ");
+                        scanf("%d",&sop);
+                    
+                        if ((sop>0)&&(sop<5)){
+                            imprimir(sop);
+                            sleep(5);
+                        }
+                        else if(sop==5){
+                            relatorioGeral();
+                            sleep(8);
+                        }
+                    
+                        break;
+                    
+                            }
+                        }while(op!=7);
+                        system("clear");
+                        printf("Sistema finalizado com sucesso!");
+                    }
+                    
